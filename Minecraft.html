@@ -1,91 +1,344 @@
-<html>
- <head> 
-  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"> 
-  <title>海绵Minecraft合集</title> 
-  <script src="js/jq.js"></script> 
-  <style>
-   body {
-    background-color:white;
-    }
-  .fanhui-link {
-             color: black;
-             text-decoration: none;
-         }
-  .fanhui-link:visited {
-             color: black;
-         }
-       .mcxz{
-         font-size:20px;
-         font-weight:700;
-         }
-       .mclj {
-             color: blue;
-             text-decoration: none;
-             font-size:18px;
-             text-decoration: none;
-             text-decoration: underline purple 2px;
-         }
-      .mclj:visited {
-             color: blue;
-         }
-    </style> 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>海绵Minecraft合集</title>
+    <script src="js/jq.js"></script>
+    <style>
+        body {
+            background-color: white;
+            margin: 0;
+            padding: 0 10px 40px;
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .fanhui-link { color: black; text-decoration: none; }
+        .fanhui-link:visited { color: black; }
+
+        .mcxz { font-size: 20px; font-weight: 700; }
+
+        .mclj {
+            color: blue;
+            font-size: 18px;
+            text-decoration: underline purple 2px;
+        }
+        .mclj:visited { color: blue; }
+
+        /* ===== 主按钮：立即下载 ===== */
+        .download-btn {
+            display: inline-block;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 999px;
+            background-color: #2563eb;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+            white-space: nowrap;
+            text-align: center;
+            min-width: 68px;
+        }
+        .download-btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.5);
+        }
+        .download-btn:active { transform: translateY(0); }
+
+        /* ===== 次按钮：备用下载 ===== */
+        .backup-btn {
+            display: inline-block;
+            padding: 5px 12px;
+            border: 1.5px solid #2563eb;
+            border-radius: 999px;
+            background-color: #fff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+            text-align: center;
+            min-width: 68px;
+            line-height: 1.5;
+        }
+        .backup-btn:hover {
+            background-color: #eff4ff;
+            transform: translateY(-2px);
+        }
+        .backup-btn:active { transform: translateY(0); }
+
+        /* ===== 行容器：文字可换行，按钮组绝不拆开 ===== */
+        .download-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;          /* 空间不够时整组按钮一起下移 */
+            gap: 8px 10px;
+            margin: 10px auto;
+            max-width: 560px;
+            font-size: 16px;
+            text-align: left;
+        }
+        .download-row .ver-name {
+            flex: 1 1 auto;
+            min-width: 0;
+            line-height: 1.4;
+        }
+        /* 两个按钮的容器：同一行，永不换行 */
+        .btn-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 auto;           /* 不压缩、不拆分 */
+            white-space: nowrap;
+        }
+        .download-row a { text-decoration: none; }
+
+        .toggle-btn {
+            margin-top: 8px;
+            padding: 8px 20px;
+            border: 1.5px dashed #94a3b8;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .toggle-btn:active { background: #e2e8f0; }
+
+        #collapseContent { display: none; margin-top: 10px; }
+
+        .warn { color: red; font-size: 15px; }
+        .center { text-align: center; }
+
+        /* 超小屏再缩一档，保证两个按钮塞得下 */
+        @media (max-width: 360px) {
+            .download-btn,
+            .backup-btn {
+                font-size: 11px;
+                padding: 5px 9px;
+                min-width: 60px;
+            }
+            .btn-group { gap: 4px; }
+            .download-row { font-size: 15px; }
+        }
+    </style>
     <link rel="icon" href="hmtb.png" type="image/png">
- </head> 
- <body> 
-  <p style="margin: 10px 10px;font-size:25px;">
-  <a href="hmzy.html"class="fanhui-link"><strong>←</strong></a>
-  </p>
-  <center>
-  <p class="mcxz">Minecraft基岩版原版下载(免费版)
-  <br><a href="https://bbk.endyun.ltd/download"class="mclj">MC版本库</a>
-  </p>
-  <p class="mcxz">
-  Minecraft基岩版正版下载(付费版)
-  <br><a href="https://www.minecraft.net/zh-hans"class="mclj">MC国际官网</a>
-  </p>
-  <p class="mcxz" style="margin-top:60px">以下为5D皮肤游戏包正式版<br>(海绵制作)</p> 
-  <p style="color:red;font-size:15px;">注：3.0版本低端机慎用，可能黑屏进不去</p>
-  <p style="font-size:18px">
-  1.26.10.4 5D皮肤(1.0版本)<a href="https://cloud.189.cn/t/FZjI73qErABn">点击下载</a>
-  </p>
-  <p style="margin-top:10px;font-weight:900;">
-  更多历史版本(软天空下载)
-  <br><button onclick="toggleContent()">点击展开/折叠</button>
-  <div id="collapseContent" style="display: none; margin-top: 10px;">
-    <br><br>1.26.3.1 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4556117/">点击下载</a>
-  <br><br>1.26.2.1 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4533749/">点击下载</a>
-  <br><br>1.26.1.1 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4517848/">点击下载</a>
-  <br><br>1.26.0.2 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4514270/">点击下载</a>
-  <br>1.26.0.2 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4473920/">点击下载</a>
-  <br><br>1.21.132.1 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4421679/">点击下载</a>
-  <br>1.21.132.1 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4373373/">点击下载</a>  
-  <br><br>1.21.131.1 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4297172/">点击下载</a>
-  <br><br>1.21.130.3 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4278238/">点击下载</a>
-  <br><br>1.21.124.2 5D皮肤(1.0版本)<a href="http://a.ruansky.com/up/4231289/">点击下载</a>
-  <br><br>1.21.123.2 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4209179/">点击下载</a>
-  <br><br>1.21.121.1 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4189001/">点击下载</a>
-  <br><br>1.21.120.4 5D皮肤(4.0版本)<a href="http://a.ruansky.com/up/4175698/">点击下载</a>
-  <br>1.21.120.4 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4172490/">点击下载</a>
-  <br><br>1.21.114.1 5D皮肤(3.0版本)<a href="http://a.ruansky.com/up/4158786/">点击下载</a>
-  <br>1.21.114.1 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4138539/">点击下载</a>
-  <br><br>1.21.113.1 5D皮肤(2.0版本)<a href="http://a.ruansky.com/up/4128734/">点击下载</a>  
- </div>
- <!-- JavaScript：切换显示状态 -->
- <script>
- function toggleContent() {
-   const content = document.getElementById("collapseContent");
-   // 点击后切换“显示/隐藏”
-   content.style.display = content.style.display === "block" ? "none" : "block";
- }
- </script>
-  </p>
-  <p class="mcxz" style="margin-top:60px">以下为5D皮肤包(需自改)</p>
-  <p style="font-size:18px">
-      5D皮肤40+(1.0版本)<a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/5D.1.0.40.zip">点击下载</a>&nbsp&nbsp<a href="https://wwbui.lanzouv.com/iucIi3iy4hwj">备用下载</a>
-  <br>5D皮肤50+(2.0版)<a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/5D.2.0.50.zip">点击下载</a>&nbsp&nbsp<a href="https://wwwi.lanzouo.com/iYQAJ3bsjslg">备用下载</a>
-  <br>5D皮肤1000+(3.0版)<a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/4D.5D.3.0.1000.zip">点击下载</a>&nbsp&nbsp<a href="https://wwwi.lanzouo.com/iroax3bsjt7i">备用下载</a>
-  <br>5D皮肤100+(4.0版本)<a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/5D.4.0.100.zip">点击下载</a>&nbsp&nbsp<a href="https://wwwi.lanzouo.com/iXZ0l3bskxvc">备用下载</a>
-  </p>
-  </center>
- </body>
+</head>
+<body>
+
+<p style="margin: 10px 0; font-size: 25px;">
+    <a href="hmzy.html" class="fanhui-link"><strong>←</strong></a>
+</p>
+
+<div class="center">
+    <p class="mcxz">
+        Minecraft基岩版原版下载(免费版)<br>
+        <a href="https://bbk.endyun.ltd/download" class="mclj">MC版本库</a>
+    </p>
+    <p class="mcxz">
+        Minecraft基岩版正版下载(付费版)<br>
+        <a href="https://www.minecraft.net/zh-hans" class="mclj">MC国际官网</a>
+    </p>
+
+    <p class="mcxz" style="margin-top:60px">
+        以下为5D皮肤游戏包正式版<br>(海绵制作)
+    </p>
+    <p class="warn">注：3.0版本低端机慎用，可能黑屏进不去</p>
+
+    <div class="download-row">
+        <span class="ver-name">1.26.10.4 5D皮肤(1.0版本)</span>
+        <span class="btn-group">
+            <a href="https://cloud.189.cn/t/FZjI73qErABn">
+                <button class="download-btn">立即下载</button>
+            </a>
+        </span>
+    </div>
+
+    <div style="margin-top:20px; font-weight:900; font-size:17px;">
+        更多历史版本(软天空下载)
+        <br>
+        <button class="toggle-btn" onclick="toggleContent()">点击展开/折叠</button>
+    </div>
+
+    <div id="collapseContent">
+
+        <div class="download-row">
+            <span class="ver-name">1.26.3.1 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4556117/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.26.2.1 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4533749/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.26.1.1 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4517848/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.26.0.2 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4514270/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.26.0.2 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4473920/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.132.1 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4421679/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.132.1 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4373373/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.131.1 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4297172/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.130.3 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4278238/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.124.2 5D皮肤(1.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4231289/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.123.2 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4209179/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.121.1 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4189001/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.120.4 5D皮肤(4.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4175698/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.120.4 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4172490/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.114.1 5D皮肤(3.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4158786/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.114.1 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4138539/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+        <div class="download-row">
+            <span class="ver-name">1.21.113.1 5D皮肤(2.0版本)</span>
+            <span class="btn-group">
+                <a href="http://a.ruansky.com/up/4128734/"><button class="download-btn">立即下载</button></a>
+            </span>
+        </div>
+
+    </div>
+
+    <p class="mcxz" style="margin-top:60px">以下为5D皮肤包(需自改)</p>
+
+    <div class="download-row">
+        <span class="ver-name">5D皮肤40+(1.0版本)</span>
+        <span class="btn-group">
+            <a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/5D.1.0.40.zip">
+                <button class="download-btn">立即下载</button>
+            </a>
+            <a href="https://wwbui.lanzouv.com/iucIi3iy4hwj" class="backup-btn">备用下载</a>
+        </span>
+    </div>
+
+    <div class="download-row">
+        <span class="ver-name">5D皮肤50+(2.0版)</span>
+        <span class="btn-group">
+            <a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/5D.2.0.50.zip">
+                <button class="download-btn">立即下载</button>
+            </a>
+            <a href="https://wwwi.lanzouo.com/iYQAJ3bsjslg" class="backup-btn">备用下载</a>
+        </span>
+    </div>
+
+    <div class="download-row">
+        <span class="ver-name">5D皮肤1000+(3.0版)</span>
+        <span class="btn-group">
+            <a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/4D.5D.3.0.1000.zip">
+                <button class="download-btn">立即下载</button>
+            </a>
+            <a href="https://wwwi.lanzouo.com/iroax3bsjt7i" class="backup-btn">备用下载</a>
+        </span>
+    </div>
+
+    <div class="download-row">
+        <span class="ver-name">5D皮肤100+(4.0版本)</span>
+        <span class="btn-group">
+            <a href="https://github.com/haimiandiyi/haimiandiyi.github.io/releases/download/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C/5D.4.0.100.zip">
+                <button class="download-btn">立即下载</button>
+            </a>
+            <a href="https://wwwi.lanzouo.com/iXZ0l3bskxvc" class="backup-btn">备用下载</a>
+        </span>
+    </div>
+
+</div>
+
+<script>
+function toggleContent() {
+    const content = document.getElementById("collapseContent");
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
 </html>

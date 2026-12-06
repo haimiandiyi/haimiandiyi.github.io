@@ -1,63 +1,204 @@
-<html>
- <head> 
-  <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"> 
-  <title>海绵第一</title> 
-  <script src="js/jq.js"></script> 
-  <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-         body { font-family: "微软雅黑", sans-serif; }
-         .top-nav {
-             background: #2196F3;
-             color: white;
-             padding: 10px 0;
-         }
-         .nav-content {
-             width: 90%;
-             margin: 0 auto;
-             display: flex;
-             align-items: center;
-         }
-         .logo { font-size: 20px; font-weight: bold; margin-right: 20px; }
-         .nav-links {
-  display: flex;
-  gap: 30px;
-}
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  white-space: nowrap;
-  min-width: 10px;
-  text-align: center;
-}
-      .qqlq-link {
-             color: blue;
-             text-decoration: none;
-         }
-      .qqlq-link:visited {
-             color: blue;
-         }
-    </style>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>海绵第一</title>
     <link rel="icon" href="hmtb.png" type="image/png">
- </head> 
- <body>
- <div class="top-nav">
-         <div class="nav-content">
-             <div class="logo">海绵第一</div>
-             <div class="nav-links">
-                 <a href="hmzy.html">资源大全</a>
-                 <a href="hmtj.html">推荐软件</a>
-                 <a href="hmzx.html">咨询</a>   
-             </div>
-         </div>
-     </div>
-  版本号:1.2.0</p>
-  <p><center><img src="hmtb.png" alt="海绵第一头像" width="100" height="100" border="0" hspace="0" vspace="0"></p>
-  <p style="margin-top: 40px;font-size:20px">
-  欢迎访问海绵第一的网站，<br>请在上方菜单选择版块
-  </p>
-  <p style="margin-top: 30px;">
-  <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=EfW88lb2E5iY2D72q1rvQ2LpJ8xyYQGjeisQBIHF5eOHwm%2BBIXSHq2HAddPGp41F&busi_data=eyJncm91cENvZGUiOiIyOTY2OTg4MzgiLCJ0b2tlbiI6InNuYk5BdEdKQmZDdXhDZVhRdlFzSEhYR3hvZ2xIYlV0WlkvVnhuODRUaGI4ZlZNNC8xdGZoOWFLM2J5RDZEWEsiLCJ1aW4iOiIzNjUwMDI0NDk5In0%3D&data=Ez-jqmiwK2UqsgKwohJz1ROgcUm3ij3Eb2rFX73x3tAMDs9naJZtG_0SIQNVx1dk8VadaLCCQKPTB1GNdvay8A&svctype=4&tempid=h5_group_info"class="qqlq-link">
-  👉点我加入海绵第一QQ聊天群👈</a>
-  </p>
- </body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "微软雅黑", sans-serif;
+            background-color: #f8fbff;
+        }
+
+        /* 蓝色顶部导航 */
+        .top-nav {
+            background: #2196F3;
+            color: white;
+            height: 60px;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .nav-content {
+            width: 90%;
+            height: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* 汉堡按钮：放在蓝色导航右上角 */
+        .hamburger {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            z-index: 100;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        /* 打开变成叉 */
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(13.5px) rotate(45deg);
+        }
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-13.5px) rotate(-45deg);
+        }
+
+        /* 下拉菜单 */
+        .menu {
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background: #333;
+            border-radius: 6px;
+            overflow: hidden;
+            z-index: 99;
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.3s ease;
+        }
+        .menu a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+        }
+        .menu a:hover {
+            background: #444;
+        }
+        .menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .qqlq-link {
+            color: #0066ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .qqlq-link:visited {
+            color: blue;
+        }
+        .qqlq-link:hover {
+            text-decoration: underline;
+        }
+
+        .main-wrap {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+        }
+        .welcome-text {
+            margin-top: 40px;
+            font-size: 20px;
+        }
+        .qq-area {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 蓝色导航栏！汉堡放这里面 -->
+    <nav class="top-nav">
+        <div class="nav-content">
+            <div class="logo">海绵第一</div>
+            <div class="nav-links">
+                <!-- 这里以后可以放常驻导航 -->
+            </div>
+        </div>
+
+        <!-- 右上角汉堡 -->
+        <button class="hamburger" id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- 展开菜单 -->
+        <div class="menu" id="moreMenu">
+            <a href="ziyuan.html">资源大全</a>
+            <a href="tuijianruanjian.html">推荐软件</a>
+            <a href="zixun.html">咨询</a>
+            <!--<a href="HomeworkOnWeekends/zuoye.html">周末作业</a>-->
+        </div>
+    </nav>
+
+    <div class="main-wrap">
+        <img src="hmtb.png" alt="海绵第一头像" class="avatar">
+        <p class="welcome-text">
+            欢迎访问海绵第一的网站，<br>请在上方菜单选择版块
+        </p>
+        <div class="qq-area">
+            <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=EfW88lb2E5iY2D72q1rvQ2LpJ8xyYQGjeisQBIHF5eOHwm%2BBIXSHq2HAddPGp41F&busi_data=eyJncm91cENvZGUiOiIyOTY2OTg4MzgiLCJ0b2tlbiI6InNuYk5BdEdKQmZDdXhDZVhRdlFzSEhYR3hvZ2xIYlV0WlkvVnhuODRUaGI4ZlZNNC8xdGZoOWFLM2J5RDZEWEsiLCJ1aW4iOiIzNjUwMDI0NDk5In0%3D&data=Ez-jqmiwK2UqsgKwohJz1ROgcUm3ij3Eb2rFX73x3tAMDs9naJZtG_0SIQNVx1dk8VadaLCCQKPTB1GNdvay8A&svctype=4&tempid=h5_group_info" class="qqlq-link">
+                👉点我加入海绵第一QQ聊天群👈
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('menuBtn');
+        const menu = document.getElementById('moreMenu');
+
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('open');
+            menu.classList.toggle('open');
+        });
+
+        // 点击页面别的地方关闭
+        document.addEventListener('click', (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                btn.classList.remove('open');
+                menu.classList.remove('open');
+            }
+        });
+    </script>
+</body>
 </html>
