@@ -50,7 +50,7 @@
             text-decoration: underline;
         }
 
-        /* 汉堡按钮：放在蓝色导航右上角 */
+        /* 汉堡按钮 */
         .hamburger {
             position: absolute;
             right: 20px;
@@ -61,11 +61,18 @@
             background: none;
             border: none;
             cursor: pointer;
+            padding: 0;
+            z-index: 100;
+
+            /* 修复：内层 flex，避开 button flex bug */
+            display: none;
+        }
+        .hamburger-inner {
+            width: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 0;
-            z-index: 100;
         }
         .hamburger span {
             display: block;
@@ -143,6 +150,26 @@
         .qq-area {
             margin-top: 30px;
         }
+
+        /* ========== 响应式重点 ========== */
+        @media (max-width: 768px) {
+            /* 小屏幕：显示汉堡，隐藏横向导航 */
+            .hamburger {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+        @media (min-width: 769px) {
+            /* 大屏幕：隐藏汉堡 */
+            .hamburger {
+                display: none;
+            }
+            .menu {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -155,11 +182,13 @@
             </div>
         </div>
 
-        <!-- 右上角汉堡 -->
+        <!-- 右上角汉堡：增加内层 div -->
         <button class="hamburger" id="menuBtn">
-            <span></span>
-            <span></span>
-            <span></span>
+            <div class="hamburger-inner">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </button>
 
         <!-- 展开菜单 -->
@@ -177,7 +206,7 @@
             欢迎访问海绵第一的网站，<br>请在上方菜单选择版块
         </p>
         <div class="qq-area">
-            <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=EfW88lb2E5iY2D72q1rvQ2LpJ8xyYQGjeisQBIHF5eOHwm%2BBIXSHq2HAddPGp41F&busi_data=eyJncm91cENvZGUiOiIyOTY2OTg4MzgiLCJ0b2tlbiI6InNuYk5BdEdKQmZDdXhDZVhRdlFzSEhYR3hvZ2xIYlV0WlkvVnhuODRUaGI4ZlZNNC8xdGZoOWFLM2J5RDZEWEsiLCJ1aW4iOiIzNjUwMDI0NDk5In0%3D&data=Ez-jqmiwK2UqsgKwohJz1ROgcUm3ij3Eb2rFX73x3tAMDs9naJZtG_0SIQNVx1dk8VadaLCCQKPTB1GNdvay8A&svctype=4&tempid=h5_group_info" class="qqlq-link">
+            <a href="https://qun.qq.com/universal-share/share/share?ac=1&authKey=EfW88lb2E5iY2D72q1rvQ2LpJ8xyYQGjeisQBIHF5eOHwm%2BBIXSHq2HAddPGp41F&busi_data=eyJncm91cENvZGUiOiIyOTY2OTg4MzgiLCJ0b2tlbiI6InNuYk5BdEdKQmZDdXhDZVhRdlFzSEhYR3hvZ2xIYlV0WlkvVnhuODRUaGI4ZlZNNC8xdGZoOWFLM2J5RDZEWEsiLCJ1aW4iOiIzNjUwMDI0NDk5In0%3D&data=Ez-jqmiwK2UqsgKwohJz1ROgcUm3ij3Eb2rFX73x3tAMDs9naJZtG_0SIQNVx1dk8VadaLCCQKPTB1GNdvay8A&svctype=4&tempid=h5_group_info" class="qqlq-link">
                 👉点我加入海绵第一QQ聊天群👈
             </a>
         </div>
